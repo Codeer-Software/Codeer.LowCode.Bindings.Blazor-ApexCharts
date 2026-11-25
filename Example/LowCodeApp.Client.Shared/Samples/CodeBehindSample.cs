@@ -13,7 +13,7 @@ namespace LowCodeApp.Client.Shared.Samples
         public override async Task OnBeforeDetailInitializationAsync(string layoutName)
         {
             await Task.CompletedTask;
-            if (OK != null) OK.OnClickAsync = OK_Click;
+            if (OK != null)OK.OnClickAsync = OK_Click;
         }
 
         private async Task OK_Click()

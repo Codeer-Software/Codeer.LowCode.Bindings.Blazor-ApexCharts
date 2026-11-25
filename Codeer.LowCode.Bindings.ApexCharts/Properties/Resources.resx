@@ -250,7 +250,7 @@
     <value>Field {0} does not exist.</value>
   </data>
   <data name="Check_NotTableModule" xml:space="preserve">
-    <value>Only modules that have a table can be aggregated (modules defined by a QueryField or without a table cannot be used): {0}</value>
+    <value>Only modules that have a table or a QueryField can be aggregated: {0}</value>
   </data>
   <data name="AggregateFailed" xml:space="preserve">
     <value>Could not aggregate. See the notification for the reason.</value>

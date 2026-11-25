@@ -103,7 +103,7 @@ button.image-button.focus-visual:focus {
     .loading-progress-text:after {
         content: var(--blazor-load-percentage-text, "Loading");
     }
-    
+
 .nav-link {
   padding: 0.5rem 1rem;
 }

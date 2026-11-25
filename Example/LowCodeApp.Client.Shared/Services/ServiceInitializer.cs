@@ -1,9 +1,11 @@
-using System.Globalization;
-using Codeer.LowCode.Blazor.Components.AppParts.Loading;
 using Codeer.LowCode.Blazor.RequestInterfaces;
-using LowCodeApp.Client.Shared.AITextAnalyzer;
-using Microsoft.Extensions.DependencyInjection;
 using Sotsera.Blazor.Toaster.Core.Models;
+using Codeer.LowCode.Blazor.Components.AppParts.Loading;
+using Codeer.LowCode.Blazor.Extras.Fields;
+using Codeer.LowCode.Blazor.Extras.ScriptObjects;
+using Codeer.LowCode.Blazor.Extras.Services;
+using Microsoft.Extensions.DependencyInjection;
+using System.Globalization;
 
 namespace LowCodeApp.Client.Shared.Services
 {
@@ -11,6 +13,11 @@ namespace LowCodeApp.Client.Shared.Services
     {
         public static void AddSharedServices(this IServiceCollection services)
         {
+            //Extras の機能は共通の API (/api/extras) に送るので設定不要。ここに並ぶのはファイル取込の API
+            BulkFileReader.ParseFileEndPoint = "/api/module_data/parse_file";
+            BulkFileTransferService.ListFileByDataEndPoint = "/api/module_data/list_file_by_data";
+            BulkFileTransferService.BulkSubmitEndPoint = "/api/module_data/bulk_submit";
+
             services.AddScoped<IAppInfoService, AppInfoService>();
             services.AddScoped<IModuleDataService, ModuleDataService>();
             services.AddScoped<IUIService, UIService>();
@@ -25,9 +32,8 @@ namespace LowCodeApp.Client.Shared.Services
                 config.ShowTransitionDuration = 10;
                 config.HideTransitionDuration = 500;
             });
-            services.AddScoped<ToasterEx>();
-            services.AddScoped<HttpService>();
-            services.AddScoped<IAITextAnalyzerCore, AITextAnalyzerCore>();
+            services.AddScoped<IToastService, ToastService>();
+            services.AddScoped<IHttpService, HttpService>();
 
             var cultureName = CultureInfo.CurrentCulture.Name;
             if (cultureName == "ja") cultureName = "ja-JP";

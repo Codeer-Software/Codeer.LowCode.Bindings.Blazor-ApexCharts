@@ -119,8 +119,8 @@ namespace Codeer.LowCode.Bindings.ApexCharts.Designs
             var module = context.DesignData.Modules.Find(moduleName);
             if (module != null)
             {
-                //集計はテーブルを持つモジュールだけ (サーバーが拒否する)。モジュールが無いことは SearchCondition の確認が出す
-                if (module.Fields.OfType<QueryFieldDesign>().Any() || string.IsNullOrEmpty(module.DbTable))
+                //集計はテーブルか QueryField を持つモジュールだけ (サーバーが拒否する)。モジュールが無いことは SearchCondition の確認が出す
+                if (string.IsNullOrEmpty(module.DbTable) && !module.Fields.OfType<QueryFieldDesign>().Any())
                     result.Add(Info(context, Codes.NotTableModule, nameof(SearchCondition), string.Format(Properties.Resources.Check_NotTableModule, moduleName)));
                 foreach (var (code, member, message) in ChartAggregate.Validate(GetSetting(), module))
                     result.Add(Info(context, code, member, message));

@@ -67,12 +67,13 @@ namespace Codeer.LowCode.Bindings.ApexCharts.Test
         static readonly string NotTableModule = Code(ApexAggregateChartFieldDesignBase.Codes.NotTableModule);
 
         [Test]
-        public void QueryFieldで定義したモジュールは集計できないと指摘される()
+        public void QueryFieldで定義したモジュールはテーブルの指摘なし()
         {
             var (d, field) = Create();
-            d.Modules.Find("Sale")!.Fields.Add(new QueryFieldDesign { Name = "Query" });
-            var info = field.CheckDesign(new DesignCheckContext("Page", d, new())).Single(e => e.Code == NotTableModule);
-            Assert.That(((FieldDesignCheckInfo)info).Location.Member, Is.EqualTo(nameof(ApexAggregateChartFieldDesignBase.SearchCondition)));
+            var sale = d.Modules.Find("Sale")!;
+            sale.DbTable = string.Empty;
+            sale.Fields.Add(new QueryFieldDesign { Name = "Query" });
+            Assert.That(Codes(d, field), Does.Not.Contain(NotTableModule));
         }
 
         [Test]
@@ -80,7 +81,8 @@ namespace Codeer.LowCode.Bindings.ApexCharts.Test
         {
             var (d, field) = Create();
             d.Modules.Find("Sale")!.DbTable = string.Empty;
-            Assert.That(Codes(d, field).Count(e => e == NotTableModule), Is.EqualTo(1));
+            var info = field.CheckDesign(new DesignCheckContext("Page", d, new())).Single(e => e.Code == NotTableModule);
+            Assert.That(((FieldDesignCheckInfo)info).Location.Member, Is.EqualTo(nameof(ApexAggregateChartFieldDesignBase.SearchCondition)));
         }
 
         [Test]

@@ -113,5 +113,16 @@ INSERT INTO measurement_samples (sample_group, measurement) VALUES
 INSERT INTO measurement_samples (sample_group, measurement) VALUES
 (10, 11.1), (10, 11.0), (10, 11.3), (10, 11.2), (10, 11.1);
 
+CREATE TABLE app_users (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_name TEXT NOT NULL UNIQUE,
+    name TEXT,
+    hash TEXT NOT NULL,
+    salt TEXT NOT NULL
+, session_stamp TEXT);
 
-
+CREATE TABLE temporary_files (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    guid TEXT NOT NULL,
+    created_date_time TEXT NULL
+);

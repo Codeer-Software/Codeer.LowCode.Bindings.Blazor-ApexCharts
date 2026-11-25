@@ -5,14 +5,17 @@
 @using LowCodeApp.Client.Shared.Services
 @using Codeer.LowCode.Blazor.Components.AppParts.Page
 @using Codeer.LowCode.Blazor.RequestInterfaces
-@implements IDisposable
+@using Codeer.LowCode.Blazor.Utils
 @inject IAppInfoService AppInfoService
+@inject Services Services
+@inject HttpClient HttpClient
+@inject NavigationManager NavigationManager
 @inject INavigationService NavigationService
 @inject Microsoft.JSInterop.IJSRuntime JSRuntime
 
 @if (_isValid)
 {
-  <LowCodePageComponent ModuleDesignName="@ModuleDesignName" PageFrameName="@PageFrameName" Id="@Id" Guid="@(AppInfoService.AsImplement().Guid)"></LowCodePageComponent>
+  <LowCodePageComponent ModuleDesignName="@ModuleDesignName" PageFrameName="@PageFrameName" Id="@Id"></LowCodePageComponent>
 }
 else
 {
@@ -37,26 +40,33 @@ else
   public string? Id { get; set; }
 
   bool _isValid = false;
+  bool _toLoginPage = false;
 
   protected override async Task OnInitializedAsync()
   {
     _isValid = false;
     await base.OnInitializedAsync();
-    AppInfoService.AsImplement().OnHotReload += PageBase_OnHotReload;
-  }
+    try
+    {
+      var id = await HttpClient.GetFromJsonAsync<StringWrapper>("api/account/current_user");
+      AppInfoService.AsImplement().SetCurrentUserId(id?.Value??string.Empty);
+    }
+    catch
+    {
+      AppInfoService.AsImplement().SetCurrentUserId(string.Empty);
+    }
 
-  public void Dispose() => AppInfoService.AsImplement().OnHotReload -= PageBase_OnHotReload;
+    if (!string.IsNullOrEmpty(Services.AppInfoService.CurrentUserId)) return;
+    _toLoginPage = true;
+    //ログイン画面は Blazor の外 (login.html) なので、フルナビゲーションでアプリを抜ける
+    UnauthorizedToLoginHandler.NavigateToLogin(NavigationManager);
+  }
 
   protected override async Task OnParametersSetAsync()
   {
+    if (_toLoginPage) return;
     await base.OnParametersSetAsync();
     await InitPage();
-  }
-
-  private async void PageBase_OnHotReload(object? sender, EventArgs e)
-  {
-    await NavigationService.CompleteUrl(AppInfoService, PageFrameName, ModuleDesignName, JSRuntime);
-    StateHasChanged();
   }
 
   private async Task InitPage()

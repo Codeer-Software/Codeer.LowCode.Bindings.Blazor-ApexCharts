@@ -81,7 +81,13 @@
 
 ## 注意事項
 
-- 集計できるのはテーブルを持つモジュールだけです (QueryField で定義したモジュールは使えません)
+- 集計できるのはテーブルを持つモジュールと、QueryField で定義したモジュールです
+- QueryField で定義したモジュールを元にするときは次の点に注意してください
+  - カテゴリ・系列・条件に使えるのはクエリが返す列だけです (リンク先の項目は使えません。必要な列はクエリの SQL で結合して返します)
+  - クエリは副問い合わせとして実行されます (SQL Server では SQL の末尾に ORDER BY を書けません)
+  - PostgreSQL / Oracle では、SQL の列の別名を引用符で囲まないでください (`as "Period"` ではなく `as period`)
+  - ページングを自分で行うクエリ (offset / rows_per_page パラメータ・件数取得クエリの指定) は集計できません
+  - 行の閲覧条件は一覧と同じく効きません (見せる行は SQL の WHERE で絞ります。ユーザーごとの絞り込みは current_user_id パラメータ)
 - SQLite では日付の列を DATE / DATETIME で宣言してください (TEXT で宣言した列は、まとめる単位 (年・四半期・月など) でまとめられません)
 
 ## デザインチェック
@@ -93,7 +99,7 @@
 | `ApexAggregateChartFieldDesignBase:3` | 数値でない項目を集計 (件数は項目不要) |
 | `ApexAggregateChartFieldDesignBase:4` | ヒートマップの系列と他の種類の混在 |
 | `ApexAggregateChartFieldDesignBase:5` | 系列が無い |
-| `ApexAggregateChartFieldDesignBase:6` | 元モジュールがテーブルを持たない (QueryField で定義したモジュール・テーブルの無いモジュール) |
+| `ApexAggregateChartFieldDesignBase:6` | 元モジュールがテーブルも QueryField も持たない |
 
 項目が存在するかどうかは本体のチェックで確認します。元モジュールが空のときはスクリプト専用として指摘しません。
 

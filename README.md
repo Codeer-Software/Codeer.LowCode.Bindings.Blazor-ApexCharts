@@ -156,6 +156,7 @@ void DetailLayoutDesign_OnAfterInitialization()
 
 - `Example/DesignData/App/Modules/Chart.mod.json` — 各チャート種の `DesignData` サンプル
 - `Example/DesignData/App/Modules/Chart.mod.cs` — `AddAnnotation` を用いたスクリプト例
-- `Example/DesignData/apexchart_sample.db` — 動作用 SQLite サンプル
+- `Example/DesignData/apexchart_sample_v2.db` — 動作用 SQLite サンプル (`C:\Codeer.LowCode.Blazor.Local\Data` に置きます)
 
-ソリューションを開き、`LowCodeApp.Designer` または `LowCodeApp.Server` を起動して挙動を確認できます。
+ホスト (`LowCodeApp.Server` ほか) は Codeer.LowCode.Blazor.Starter の Cookie 認証のテンプレートと同じもので、このリポジトリのライブラリをプロジェクト参照しています。
+ソリューションを開き、`LowCodeApp.Designer` または `LowCodeApp.Server` を起動して挙動を確認できます (ログインは admin / admin)。
