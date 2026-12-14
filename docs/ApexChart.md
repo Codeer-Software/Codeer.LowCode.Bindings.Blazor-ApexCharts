@@ -84,4 +84,4 @@ Designer 上のフィールド名は「チャート」です。
 
 - `CategoryField` がモジュールに存在するか
 - 各系列の `Name` がモジュールの数値フィールドとして存在するか
-- `Heatmap` 系列と非 `Heatmap` 系列の混在 (`"Heatmap series and non-heatmap series cannot be mixed."`)。指摘コードは `ApexChartFieldDesign:1` で、意図して混在させる場合は、Designer の出力ペインで指摘を右クリックし「この指摘を抑止」で抑止できます (Codeer.LowCode.Blazor 1.3.27 以降)
+- `Heatmap` 系列と非 `Heatmap` 系列の混在 (`"Heatmap series and non-heatmap series cannot be mixed."`)。指摘コードは `ApexChartFieldDesign:1` で、意図して混在させる場合は、Designer の出力ペインで指摘を右クリックし「この指摘を抑止」で抑止できます (`Codeer.LowCode.Blazor` 1.3.27 以降)

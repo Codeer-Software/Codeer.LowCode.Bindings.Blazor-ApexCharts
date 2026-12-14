@@ -4,22 +4,24 @@
     <TargetFramework>net8.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
-    <Version>0.1.0</Version>
+    <Version>0.2.0</Version>
+    <PackageIcon>IconNuget.png</PackageIcon>
     <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
     <PackageId>Codeer.LowCode.Bindings.Blazor-ApexCharts.SeleniumDrivers</PackageId>
     <Description>Selenium drivers for the chart fields of Codeer.LowCode.Bindings.Blazor-ApexCharts. Used together with Codeer.LowCode.Blazor.SeleniumDrivers.</Description>
     <PackageProjectUrl>https://github.com/Codeer-Software/Codeer.LowCode.Bindings.Blazor-ApexCharts</PackageProjectUrl>
     <RepositoryUrl>https://github.com/Codeer-Software/Codeer.LowCode.Bindings.Blazor-ApexCharts</RepositoryUrl>
-    <PackageTags>Codeer.LowCode.Blazor;Selenium</PackageTags>
+    <PackageTags>Codeer.LowCode.Blazor;Selenium;Elaphos</PackageTags>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageRequireLicenseAcceptance>True</PackageRequireLicenseAcceptance>
-    <PackageReleaseNotes>
-- Initial release.
-    </PackageReleaseNotes>
+    <PackageReleaseNotes>Rebranded as Elaphos (package IDs and namespaces are unchanged).</PackageReleaseNotes>
   </PropertyGroup>
 
   <ItemGroup>
     <PackageReference Include="Codeer.LowCode.Blazor.SeleniumDrivers" Version="0.28.0" />
   </ItemGroup>
 
+  <ItemGroup>
+    <None Include="..\IconNuget.png" Pack="true" PackagePath="\" Visible="false" />
+  </ItemGroup>
 </Project>

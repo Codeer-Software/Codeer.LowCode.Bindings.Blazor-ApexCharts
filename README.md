@@ -1,6 +1,6 @@
 # Codeer.LowCode.Bindings.Blazor-ApexCharts
 
-[Codeer.LowCode.Blazor](https://www.nuget.org/packages/Codeer.LowCode.Blazor) に [Blazor-ApexCharts](https://github.com/joadan/Blazor-ApexCharts) ベースのチャートコンポーネントを追加するライブラリです。
+[Elaphos](https://www.nuget.org/packages/Codeer.LowCode.Blazor) (NuGet: `Codeer.LowCode.Blazor`) に [Blazor-ApexCharts](https://github.com/joadan/Blazor-ApexCharts) ベースのチャートコンポーネントを追加するライブラリです。
 モジュール上のフィールドを系列として束ね、`SearchCondition` で取得した子モジュールデータをそのままチャートにバインドできます。
 
 - ライセンス: MIT
@@ -99,7 +99,7 @@ Designer 上のプロパティ名・フィールド名は日本語で表示さ�
 
 `CanCustomize` をオンにすると、利用者が画面の「集計のカスタマイズ」ボタンで集計を自分用に変えられます (ブラウザに保存)。
 
-集計チャートには Codeer.LowCode.Blazor 1.3.39 以降と、アプリ (ホスト) 側の集計 API の結線が必要です (1.3.39 以降のテンプレートで作ったアプリは結線済み。それより前のアプリは [集計 API の結線](https://github.com/Codeer-Software/Codeer.LowCode.Blazor.Manual/blob/main/JP/user_code/aggregate_api.md) を参照)。
+集計チャートには `Codeer.LowCode.Blazor` 1.3.39 以降と、アプリ (ホスト) 側の集計 API の結線が必要です (1.3.39 以降のテンプレートで作ったアプリは結線済み。それより前のアプリは [集計 API の結線](https://github.com/Codeer-Software/Codeer.LowCode.Blazor.Manual/blob/main/JP/user_code/aggregate_api.md) を参照)。
 
 3種に共通するプロパティ (`SearchCondition` / `DisplayName` / `CategoryField` / `CategoryFormat` / `SeriesFractionDigits` / `ShowLegend`) は [docs/ApexChart.md](docs/ApexChart.md#共通プロパティ) にまとめています。
 
